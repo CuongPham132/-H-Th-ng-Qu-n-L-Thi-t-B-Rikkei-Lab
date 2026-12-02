@@ -1,11 +1,15 @@
 const equipmentService = require('../services/equipment.service');
-const { success, paginate, error } = require('../utils/apiResponse');
+const { success, paginate } = require('../utils/apiResponse');
 
 class EquipmentController {
   async getEquipments(req, res, next) {
     try {
-      const result = await equipmentService.getEquipments(req.query, req.user.role);
-      return paginate(res, result.equipments, result.pagination, 'Lấy danh sách thiết bị thành công.');
+      const result = await equipmentService.getEquipments(req.query);
+      return paginate(res, result.equipments, {
+        page: result.page,
+        limit: result.limit,
+        total: result.total,
+      }, 'Lấy danh sách thiết bị thành công');
     } catch (err) {
       next(err);
     }
@@ -13,12 +17,8 @@ class EquipmentController {
 
   async getEquipmentById(req, res, next) {
     try {
-      const id = parseInt(req.params.id, 10);
-      if (isNaN(id) || id <= 0) {
-        return error(res, 'ID thiết bị không hợp lệ.', 400);
-      }
-      const equipment = await equipmentService.getEquipmentById(id, req.user.role);
-      return success(res, equipment, 'Lấy thông tin thiết bị thành công.', 200);
+      const equipment = await equipmentService.getEquipmentById(req.params.id);
+      return success(res, equipment, 'Lấy chi tiết thiết bị thành công');
     } catch (err) {
       next(err);
     }
@@ -26,8 +26,8 @@ class EquipmentController {
 
   async createEquipment(req, res, next) {
     try {
-      const created = await equipmentService.createEquipment(req.body);
-      return success(res, created, 'Thêm thiết bị mới thành công.', 201);
+      const newEquipment = await equipmentService.createEquipment(req.body);
+      return success(res, newEquipment, 'Thêm thiết bị mới thành công', 201);
     } catch (err) {
       next(err);
     }
@@ -35,25 +35,17 @@ class EquipmentController {
 
   async updateEquipment(req, res, next) {
     try {
-      const id = parseInt(req.params.id, 10);
-      if (isNaN(id) || id <= 0) {
-        return error(res, 'ID thiết bị không hợp lệ.', 400);
-      }
-      const updated = await equipmentService.updateEquipment(id, req.body);
-      return success(res, updated, 'Cập nhật thông tin thiết bị thành công.', 200);
+      const updatedEquipment = await equipmentService.updateEquipment(req.params.id, req.body);
+      return success(res, updatedEquipment, 'Cập nhật thiết bị thành công');
     } catch (err) {
       next(err);
     }
   }
 
-  async updateEquipmentStatus(req, res, next) {
+  async deleteEquipment(req, res, next) {
     try {
-      const id = parseInt(req.params.id, 10);
-      if (isNaN(id) || id <= 0) {
-        return error(res, 'ID thiết bị không hợp lệ.', 400);
-      }
-      const updated = await equipmentService.updateEquipmentStatus(id, req.body);
-      return success(res, updated, 'Cập nhật trạng thái thiết bị thành công.', 200);
+      const result = await equipmentService.deleteEquipment(req.params.id);
+      return success(res, result, 'Xóa thiết bị thành công');
     } catch (err) {
       next(err);
     }

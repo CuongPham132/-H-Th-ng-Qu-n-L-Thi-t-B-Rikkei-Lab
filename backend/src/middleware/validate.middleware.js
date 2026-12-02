@@ -1,21 +1,33 @@
 const { error } = require('../utils/apiResponse');
 
 /**
- * Higher-order middleware to validate incoming request data.
- * @param {Function} validatorFn - Function receiving data and returning { isValid, errors, value }
- * @param {'body'|'query'|'params'} [source='body']
+ * Middleware kiểm tra dữ liệu bằng Zod Schema.
+ * Trả về lỗi dạng: { "error": { "code": "VALIDATION_ERROR", "message": "..." } }
  */
-function validate(validatorFn, source = 'body') {
+function validate(schema, source = 'body') {
   return (req, res, next) => {
-    const data = req[source] || {};
-    const result = validatorFn(data);
-
-    if (!result.isValid) {
-      return error(res, 'Dữ liệu không hợp lệ', 400, result.errors);
+    if (schema && typeof schema.safeParse === 'function') {
+      const result = schema.safeParse(req[source]);
+      if (!result.success) {
+        const firstIssue = result.error.issues[0];
+        const message = firstIssue ? firstIssue.message : 'Dữ liệu không hợp lệ.';
+        return error(res, message, 400, 'VALIDATION_ERROR', result.error.issues);
+      }
+      req[source] = result.data;
+      return next();
     }
 
-    if (result.value !== undefined) {
-      req[source] = result.value;
+    // Fallback nếu truyền validator function
+    if (typeof schema === 'function') {
+      const result = schema(req[source] || {});
+      if (!result.isValid) {
+        const msg = Array.isArray(result.errors) ? result.errors[0] : 'Dữ liệu không hợp lệ.';
+        return error(res, msg, 400, 'VALIDATION_ERROR', result.errors);
+      }
+      if (result.value !== undefined) {
+        req[source] = result.value;
+      }
+      return next();
     }
 
     next();

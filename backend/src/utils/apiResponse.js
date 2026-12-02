@@ -1,15 +1,14 @@
 /**
  * Standardized API Response Helpers
+ * Quy định đề:
+ * - JSON dùng camelCase
+ * - Lỗi trả về dạng { "error": { "code": "...", "message": "..." } }, thông báo tiếng Việt có dấu.
  */
 
 /**
- * Send a success response
- * @param {Object} res - Express response object
- * @param {any} data - Response payload
- * @param {string} [message='Success'] - Descriptive message
- * @param {number} [statusCode=200] - HTTP status code
+ * Trả về phản hồi thành công
  */
-function success(res, data = null, message = 'Success', statusCode = 200) {
+function success(res, data = null, message = 'Thành công', statusCode = 200) {
   return res.status(statusCode).json({
     success: true,
     message,
@@ -18,31 +17,25 @@ function success(res, data = null, message = 'Success', statusCode = 200) {
 }
 
 /**
- * Send an error response
- * @param {Object} res - Express response object
- * @param {string} [message='Internal Server Error'] - Error message
- * @param {number} [statusCode=500] - HTTP status code
- * @param {any} [errors=null] - Additional validation or error details
+ * Trả về phản hồi lỗi chuẩn theo đề bài
  */
-function error(res, message = 'Internal Server Error', statusCode = 500, errors = null) {
-  const response = {
-    success: false,
+function error(res, message = 'Đã có lỗi xảy ra.', statusCode = 500, code = 'ERROR', details = null) {
+  const errPayload = {
+    code: code || 'ERROR',
     message,
   };
-  if (errors !== null) {
-    response.errors = errors;
+  if (details) {
+    errPayload.details = details;
   }
-  return res.status(statusCode).json(response);
+  return res.status(statusCode).json({
+    error: errPayload,
+  });
 }
 
 /**
- * Send a paginated response
- * @param {Object} res - Express response object
- * @param {Array} data - Array of items for current page
- * @param {Object} pagination - { page, limit, total, totalPages }
- * @param {string} [message='Success'] - Descriptive message
+ * Trả về dữ liệu phân trang
  */
-function paginate(res, data, pagination, message = 'Success') {
+function paginate(res, data, pagination, message = 'Thành công') {
   return res.status(200).json({
     success: true,
     message,

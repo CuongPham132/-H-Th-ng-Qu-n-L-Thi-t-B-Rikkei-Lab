@@ -152,32 +152,22 @@
 }
 .badge-status-approved .status-badge-dot { background-color: #2563eb; }
 
+.badge-status-borrowing,
 .badge-status-borrowed {
-  background-color: #f5f3ff;
-  color: #6d28d9;
-  border: 1px solid #ddd6fe;
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
 }
-.badge-status-borrowed .status-badge-dot { background-color: #7c3aed; }
+.badge-status-borrowing .status-badge-dot,
+.badge-status-borrowed .status-badge-dot { background-color: #d97706; }
 
-.badge-status-returned {
-  background-color: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
-}
-.badge-status-returned .status-badge-dot { background-color: #16a34a; }
-
-.badge-status-cancelled {
-  background-color: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-}
-.badge-status-cancelled .status-badge-dot { background-color: #64748b; }
-
+.badge-status-overdue,
 .badge-status-rejected {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: #fee2e2;
+  color: #991b1b;
   border: 1px solid #fecaca;
 }
+.badge-status-overdue .status-badge-dot,
 .badge-status-rejected .status-badge-dot { background-color: #dc2626; }
 
 .badge-status-expired {

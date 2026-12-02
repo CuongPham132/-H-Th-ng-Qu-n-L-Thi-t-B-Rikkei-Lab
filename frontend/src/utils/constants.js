@@ -1,74 +1,32 @@
 /**
- * Application Constants
+ * Application Constants for Rikkei Lab - Part 1
  */
-export const ROLES = {
-  ADMIN: 'ADMIN',
-  STAFF: 'STAFF',
-  BORROWER: 'BORROWER',
-};
 
-export const TOKEN_STORAGE_KEY = 'rikkei_lab_token';
-export const USER_STORAGE_KEY = 'rikkei_lab_user';
-
-export const BORROWING_STATUS = {
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  BORROWED: 'BORROWED',
-  RETURNED: 'RETURNED',
-  REJECTED: 'REJECTED',
-  CANCELLED: 'CANCELLED',
-  EXPIRED: 'EXPIRED',
-};
-
-export const BORROWING_STATUS_LIST = [
-  { value: 'PENDING', label: 'Chờ duyệt' },
-  { value: 'APPROVED', label: 'Đã duyệt' },
-  { value: 'BORROWED', label: 'Đang mượn' },
-  { value: 'RETURNED', label: 'Đã trả' },
-  { value: 'REJECTED', label: 'Bị từ chối' },
-  { value: 'CANCELLED', label: 'Đã hủy' },
-  { value: 'EXPIRED', label: 'Quá hạn nhận' },
+export const EQUIPMENT_CATEGORIES = [
+  { value: 'laptop', label: 'Laptop' },
+  { value: 'man_hinh', label: 'Màn hình' },
+  { value: 'mach_dien_tu', label: 'Mạch điện tử' },
+  { value: 'phu_kien', label: 'Phụ kiện' },
 ];
 
-export const EQUIPMENT_STATUS = {
-  AVAILABLE: 'AVAILABLE',
-  MAINTENANCE: 'MAINTENANCE',
-  DISCONTINUED: 'DISCONTINUED',
+export const CATEGORY_LABELS = {
+  laptop: 'Laptop',
+  man_hinh: 'Màn hình',
+  mach_dien_tu: 'Mạch điện tử',
+  phu_kien: 'Phụ kiện',
 };
 
-export const EQUIPMENT_STATUS_LIST = [
-  { value: 'AVAILABLE', label: 'Có sẵn' },
-  { value: 'MAINTENANCE', label: 'Đang bảo trì' },
-  { value: 'DISCONTINUED', label: 'Ngừng sử dụng' },
+export const BORROWING_STATUSES = [
+  { value: '', label: 'Tất cả trạng thái' },
+  { value: 'borrowing', label: 'Đang mượn' },
+  { value: 'overdue', label: 'Quá hạn' },
+  { value: 'returned', label: 'Đã trả' },
 ];
 
-export const ROLE_LIST = [
-  { value: 'BORROWER', label: 'Người mượn' },
-  { value: 'STAFF', label: 'Nhân viên Lab' },
-  { value: 'ADMIN', label: 'Quản trị viên' },
-];
+export const STATUS_LABELS = {
+  borrowing: 'Đang mượn',
+  overdue: 'Quá hạn',
+  returned: 'Đã trả',
+};
 
-/**
- * Checks whether a user with a given role is allowed to access a specific route pathname
- * @param {string} pathname
- * @param {string} role - 'ADMIN' | 'STAFF' | 'BORROWER'
- * @returns {boolean}
- */
-export function isRouteAllowedForRole(pathname, role) {
-  if (!pathname || pathname === '/' || pathname === '/login' || pathname === '/register') {
-    return true;
-  }
-  // Admin-only routes
-  if (pathname.startsWith('/admin')) {
-    return role === ROLES.ADMIN;
-  }
-  // Staff & Admin routes
-  if (pathname.startsWith('/staff') || pathname.startsWith('/manage')) {
-    return role === ROLES.STAFF || role === ROLES.ADMIN;
-  }
-  // Borrower routes
-  if (pathname.startsWith('/borrower')) {
-    return role === ROLES.BORROWER;
-  }
-  return true;
-}
+export const MAX_BORROW_DAYS = 14;

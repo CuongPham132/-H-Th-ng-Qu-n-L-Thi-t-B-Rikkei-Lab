@@ -2,45 +2,39 @@ import React from 'react';
 
 /**
  * StatusBadge Component
- * Maps equipment, borrowing, user status, and role to styled badges with standardized Vietnamese labels
+ * Maps borrowing status and equipment category to styled badges with Vietnamese labels
  * @param {Object} props
- * @param {string} props.status - The status or role code
- * @param {string} [props.type='borrowing'] - 'borrowing' | 'equipment' | 'user' | 'role'
+ * @param {string} props.status - 'borrowing' | 'overdue' | 'returned'
+ * @param {string} [props.type='borrowing'] - 'borrowing' | 'category'
  */
 export function StatusBadge({ status, type = 'borrowing' }) {
   if (!status) return null;
 
-  const normalized = String(status).toUpperCase();
+  const raw = String(status).toLowerCase();
 
-  // Standardized Vietnamese status dictionary
+  if (type === 'category') {
+    const categoryConfig = {
+      laptop: { label: 'Laptop', className: 'category-pill category-laptop' },
+      man_hinh: { label: 'Màn hình', className: 'category-pill category-man-hinh' },
+      mach_dien_tu: { label: 'Mạch điện tử', className: 'category-pill category-mach-dien-tu' },
+      phu_kien: { label: 'Phụ kiện', className: 'category-pill category-phu-kien' },
+    };
+    const cat = categoryConfig[raw] || { label: status, className: 'category-pill' };
+    return <span className={cat.className}>{cat.label}</span>;
+  }
+
+  // Standardized 3 statuses for Part 1
   const config = {
-    // Borrowing statuses
-    PENDING: { label: 'Chờ duyệt', className: 'badge-status-pending' },
-    APPROVED: { label: 'Đã duyệt', className: 'badge-status-approved' },
-    BORROWED: { label: 'Đang mượn', className: 'badge-status-borrowed' },
-    RETURNED: { label: 'Đã trả', className: 'badge-status-returned' },
-    CANCELLED: { label: 'Đã hủy', className: 'badge-status-cancelled' },
-    REJECTED: { label: 'Bị từ chối', className: 'badge-status-rejected' },
-    EXPIRED: { label: 'Quá hạn nhận', className: 'badge-status-expired' },
-
-    // Equipment statuses
-    AVAILABLE: { label: 'Có sẵn', className: 'badge-status-available' },
-    MAINTENANCE: { label: 'Đang bảo trì', className: 'badge-status-maintenance' },
-    DISCONTINUED: { label: 'Ngừng sử dụng', className: 'badge-status-rejected' },
-    BROKEN: { label: 'Hỏng hóc', className: 'badge-status-broken' },
-    LOST: { label: 'Thất lạc', className: 'badge-status-lost' },
-
-    // User account statuses
-    ACTIVE: { label: 'Hoạt động', className: 'badge-status-available' },
-    INACTIVE: { label: 'Vô hiệu hóa', className: 'badge-status-rejected' },
-
-    // System roles (clean Vietnamese without parenthetical raw codes)
-    ADMIN: { label: 'Quản trị viên', className: 'badge-status-approved' },
-    STAFF: { label: 'Nhân viên Lab', className: 'badge-status-borrowed' },
-    BORROWER: { label: 'Người mượn', className: 'badge-status-pending' },
+    borrowing: { label: 'Đang mượn', className: 'badge-status-borrowing' },
+    borrowed: { label: 'Đang mượn', className: 'badge-status-borrowing' },
+    overdue: { label: 'Quá hạn', className: 'badge-status-overdue' },
+    returned: { label: 'Đã trả', className: 'badge-status-returned' },
+    // Fallbacks
+    pending: { label: 'Chờ duyệt', className: 'badge-status-pending' },
+    approved: { label: 'Đã duyệt', className: 'badge-status-approved' },
   };
 
-  const item = config[normalized] || { label: normalized, className: 'badge-status-cancelled' };
+  const item = config[raw] || { label: status, className: 'badge-status-borrowing' };
 
   return (
     <span className={`status-badge ${item.className}`}>

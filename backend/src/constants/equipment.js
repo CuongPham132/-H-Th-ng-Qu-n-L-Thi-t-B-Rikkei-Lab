@@ -1,12 +1,5 @@
-const EQUIPMENT_STATUS = {
-  AVAILABLE: 'AVAILABLE',
-  MAINTENANCE: 'MAINTENANCE',
-  DISCONTINUED: 'DISCONTINUED',
-};
-
-const ALL_EQUIPMENT_STATUSES = Object.values(EQUIPMENT_STATUS);
+const EQUIPMENT_CATEGORIES = ['laptop', 'man_hinh', 'mach_dien_tu', 'phu_kien'];
 
 module.exports = {
-  EQUIPMENT_STATUS,
-  ALL_EQUIPMENT_STATUSES,
+  EQUIPMENT_CATEGORIES,
 };

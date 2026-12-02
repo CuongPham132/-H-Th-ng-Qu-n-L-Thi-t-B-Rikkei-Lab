@@ -1,30 +1,31 @@
 const express = require('express');
 const router = express.Router();
-const authRoutes = require('./auth.routes');
-const userRoutes = require('./user.routes');
 const equipmentRoutes = require('./equipment.routes');
 const borrowingRoutes = require('./borrowing.routes');
+const fineRoutes = require('./fine.routes');
 const { success } = require('../utils/apiResponse');
 
 // Base API info
 router.get('/', (req, res) => {
-  return success(res, {
-    service: 'Rikkei Lab Equipment Borrowing API',
-    version: '1.0.0',
-    status: 'Active',
-    endpoints: {
-      health: '/health',
-      auth: '/api/auth',
-      users: '/api/users',
-      equipments: '/api/equipments',
-      borrowings: '/api/borrowings',
+  return success(
+    res,
+    {
+      service: 'Rikkei Lab - Quản lý mượn trả thiết bị phòng thực hành (Phần 1 & 2 - Hướng A: Tiền phạt)',
+      version: '1.1.0',
+      status: 'Active',
+      endpoints: {
+        equipments: '/api/equipments',
+        borrowings: '/api/borrowings',
+        fines: '/api/fines',
+        finesSummary: '/api/fines/summary',
+      },
     },
-  }, 'Welcome to Rikkei Lab API');
+    'Chào mừng đến với API Rikkei Lab'
+  );
 });
 
-router.use('/auth', authRoutes);
-router.use('/users', userRoutes);
 router.use('/equipments', equipmentRoutes);
 router.use('/borrowings', borrowingRoutes);
+router.use('/fines', fineRoutes);
 
 module.exports = router;

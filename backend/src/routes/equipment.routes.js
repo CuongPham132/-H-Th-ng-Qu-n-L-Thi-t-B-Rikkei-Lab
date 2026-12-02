@@ -1,48 +1,26 @@
 const express = require('express');
 const router = express.Router();
 const equipmentController = require('../controllers/equipment.controller');
-const authMiddleware = require('../middleware/auth.middleware');
-const { requireRoles } = require('../middleware/rbac.middleware');
 const validate = require('../middleware/validate.middleware');
-const { ROLES } = require('../constants/roles');
 const {
-  validateEquipmentQuery,
-  validateCreateEquipment,
-  validateUpdateEquipment,
-  validateUpdateEquipmentStatus,
+  equipmentQuerySchema,
+  createEquipmentSchema,
+  updateEquipmentSchema,
 } = require('../validators/equipment.validator');
 
-// All equipment endpoints require valid authentication
-router.use(authMiddleware);
+// 1. Danh sách thiết bị (có tìm kiếm, lọc loại, phân trang)
+router.get('/', validate(equipmentQuerySchema, 'query'), equipmentController.getEquipments);
 
-// 1. List equipments (Borrower, Staff, Admin)
-router.get('/', validate(validateEquipmentQuery, 'query'), equipmentController.getEquipments);
-
-// 2. Equipment detail (Borrower, Staff, Admin)
+// 2. Chi tiết thiết bị
 router.get('/:id', equipmentController.getEquipmentById);
 
-// 3. Create equipment (Staff, Admin only)
-router.post(
-  '/',
-  requireRoles(ROLES.ADMIN, ROLES.STAFF),
-  validate(validateCreateEquipment, 'body'),
-  equipmentController.createEquipment
-);
+// 3. Thêm thiết bị mới
+router.post('/', validate(createEquipmentSchema, 'body'), equipmentController.createEquipment);
 
-// 4. Update equipment (Staff, Admin only)
-router.put(
-  '/:id',
-  requireRoles(ROLES.ADMIN, ROLES.STAFF),
-  validate(validateUpdateEquipment, 'body'),
-  equipmentController.updateEquipment
-);
+// 4. Sửa thông tin thiết bị (kể cả tổng số lượng)
+router.put('/:id', validate(updateEquipmentSchema, 'body'), equipmentController.updateEquipment);
 
-// 5. Update equipment status (Staff, Admin only)
-router.patch(
-  '/:id/status',
-  requireRoles(ROLES.ADMIN, ROLES.STAFF),
-  validate(validateUpdateEquipmentStatus, 'body'),
-  equipmentController.updateEquipmentStatus
-);
+// 5. Xóa thiết bị
+router.delete('/:id', equipmentController.deleteEquipment);
 
 module.exports = router;
